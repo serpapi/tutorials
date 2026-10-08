@@ -1,0 +1,12 @@
+[project]
+name = "openai-decisions-remote-job-finder"
+version = "0.1.0"
+description = "Find remote jobs with SerpApi and the OpenAI Decisions API."
+requires-python = ">=3.10"
+dependencies = [
+    "openai>=3.26.0,<4",
+    "serpapi>=1.0.0,<2",
+]
+
+[tool.uv]
+package = false
