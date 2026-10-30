@@ -1,0 +1,270 @@
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: system-ui, sans-serif;
+}
+
+.map {
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+}
+
+.map-missing-key {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eee;
+  color: #555;
+  font-family: system-ui, sans-serif;
+}
+
+.city-modal {
+  width: min(720px, calc(100vw - 32px));
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  font-family: system-ui, sans-serif;
+}
+
+.city-modal::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.city-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+
+.city-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.city-modal-close {
+  border: none;
+  background: none;
+  font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.city-modal-message {
+  padding: 48px 16px;
+  margin: 0;
+  text-align: center;
+  color: #555;
+}
+
+.carousel-frame {
+  position: relative;
+}
+
+.carousel-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #eee;
+}
+
+.carousel-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-prev {
+  left: 12px;
+}
+
+.carousel-next {
+  right: 12px;
+}
+
+.carousel-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.5);
+  /* Outline keeps the dots visible on the light price slide as well as on photos */
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.3);
+  cursor: pointer;
+}
+
+.carousel-dot.active {
+  background: #fff;
+}
+
+.carousel-credit {
+  margin: 0;
+  padding: 10px 16px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.airbnb-slide {
+  /* Same footprint as the photos; the listings scroll inside it */
+  overflow-y: auto;
+  overflow-x: hidden;
+  /* Side gutters keep the carousel arrows clear of the cards; bottom room for the dots */
+  padding: 14px 56px 40px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #222;
+}
+
+.airbnb-slide p {
+  margin: 0;
+}
+
+.airbnb-slide-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #555;
+}
+
+.airbnb-summary {
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.airbnb-summary-amount {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.airbnb-summary-detail {
+  font-size: 0.85rem;
+  color: #6a6a6a;
+}
+
+.listing-grid {
+  display: grid;
+  /* minmax(0, …) lets columns shrink below their text width, so long titles truncate
+     instead of stretching the cards */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 16px;
+}
+
+.listing-card {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.listing-image-wrap {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ebebeb;
+}
+
+.listing-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.listing-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.listing-heart {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 18px;
+  height: 18px;
+  fill: rgb(0 0 0 / 0.5);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.listing-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.listing-title {
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.listing-rating {
+  flex-shrink: 0;
+}
+
+.listing-muted {
+  color: #6a6a6a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.airbnb-slide .listing-price {
+  margin-top: 2px;
+}
+
+.listing-old-price {
+  margin-right: 6px;
+  color: #6a6a6a;
+}
+
+.listing-current-price {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* On narrow screens the slide gets shorter, so the cards scroll inside it */
+@media (max-width: 560px) {
+  .airbnb-slide {
+    padding: 12px 16px 40px;
+  }
+
+  .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
