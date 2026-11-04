@@ -26,16 +26,15 @@ app.get('/api/airbnb/listings', async (req, res) => {
 
   try {
     const response = await getJson({
-      engine: 'airbnb',
+      engine: "airbnb",
+      api_key: process.env.SERPAPI_API_KEY,
       q: city.trim(),
-      check_in_date: formatDate(checkInDate),
-      check_out_date: formatDate(checkOutDate),
+      currency: "USD",
       adults: 1,
       bedrooms: 1,
-      currency: 'USD',
-      api_key: process.env.SERPAPI_API_KEY,
-    });
-
+      check_in_date: formatDate(checkInDate),
+      check_out_date: formatDate(checkOutDate)
+    })
     // extracted_price is the total for the whole stay, not per night
     const prices = (response.organic_results ?? [])
       .map((listing) => listing.extracted_price)
