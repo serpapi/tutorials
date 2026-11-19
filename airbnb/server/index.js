@@ -1,7 +1,7 @@
 import express, { json } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
-import { getMd, getJson } from 'serpapi';
+import { getJson } from 'serpapi';
 import { MAX_PHOTOS, STAY_NIGHTS, MAX_LISTINGS } from './constants.js';
 import { isPrivateIp, formatDate, addDays, parseCheckIn } from './utils.js';
 
@@ -35,6 +35,8 @@ app.get('/api/airbnb/listings', async (req, res) => {
       check_in_date: formatDate(checkInDate),
       check_out_date: formatDate(checkOutDate)
     })
+
+    console.log(JSON.stringify(response, null, 2));
     // extracted_price is the total for the whole stay, not per night
     const prices = (response.organic_results ?? [])
       .map((listing) => listing.extracted_price)

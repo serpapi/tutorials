@@ -1,13 +1,16 @@
 import dotenv from "dotenv";
-import * as cheerio from "cheerio";
+import OpenAI from "openai";
 dotenv.config();
-const apiKey = process.env.SERPAPI_API_KEY;
+const serpapiKey = process.env.SERPAPI_API_KEY;
+const openAiKey = process.env.OPEN_AI_KEY;
 
+const client = new OpenAI({ apiKey: openAiKey });
 const params = new URLSearchParams({
     engine: "extract",
     url: "https://www.ikea.com/us/en/cat/sofas-sectionals-fu003/",
-    api_key: apiKey,
-    output: "html"
+    api_key: serpapiKey,
+    no_cache: true,
+    output: "md"
 })
 
 try {
@@ -15,17 +18,13 @@ try {
     if (!response.ok) {
         throw new Error(`Request failed with status ${response.status}: ${await response.text()}`)
     }
-    const products = [];
-    const $ = cheerio.load(await response.text())
-    const names = $("span.plp-price-module__product-name")
-    const prices = $("span.plp-price__integer")
-    names.each((i, el) => {
-        products.push({
-            name: $(el).text().trim(),
-            price: prices.eq(i).text().trim()
-        })
-    })
-    console.log(products)
+    const markdown = await response.text();
+    const openAiRes = await client.responses.create({
+        model: "gpt-6.2-astra",
+        input: `Given the markdown of a website, give me a list of all the product's names: ${markdown}`,
+    });
+
+    console.log(openAiRes?.output_text);
 } catch (error) {
     console.error("Error fetching product data: ", error)
 }
