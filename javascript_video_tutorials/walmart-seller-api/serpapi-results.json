@@ -1,7 +1,0 @@
-[
-  {
-    "name": "search",
-    "arguments": "{\"params\":{\"engine\":\"walmart_seller\",\"seller_id\":\"101178308\",\"output\":\"md\",\"query\":\"dress\"}}",
-    "output": null
-  }
-]
